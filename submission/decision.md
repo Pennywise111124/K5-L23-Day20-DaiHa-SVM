@@ -1,4 +1,4 @@
-# Memo quyết định (bản nháp, nhóm cần xem và xác nhận)
+# Memo quyết định
 
 Nhóm: N11 · Guideline: v1 · Ngày: 05/12/2026
 
