@@ -1,0 +1,7 @@
+ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,clip_086,0,"Biển tròn xanh viền đỏ bên phải: Thiên #6 gán group mandatory, Khiêm #7 gán prohibitory (kappa 0,00; guideline v0 chưa định nghĩa group)",mandatory | prohibitory,B,R-SIGN-01,CR-01,chờ duyệt
+EC-02,clip_086,20,"Bảng xanh tên trường mầm non: Thiên #5 gán traffic_sign information (f0-40), Khiêm không gán",gán information | không gán,B,R-SIGN-02,CR-02,chờ duyệt
+EC-03,clip_086,45,"Biển xanh nhỏ dưới biển tròn: Khiêm #8 gán prohibitory (f0-48), Thiên không gán; check_tracks báo QCV-21 ở f45-48",gán traffic_sign | không gán,B,R-SIGN-02,CR-02,chờ duyệt
+EC-04,clip_086,20,"Vùng drivable bị xe che: Thiên vẽ phủ qua xe, Khiêm khoét quanh xe (F1 drivable 0,47)",phủ qua xe | khoét quanh xe,B,R-DRV-01,CR-03,chờ duyệt
+EC-05,clip_086,20,"Lề đường phía ngược chiều: Khiêm #4 gán road_curb, Thiên không gán (F1 road_curb 0,67)",chỉ lề phía cùng chiều | cả hai bên,B,R-CURB-01,CR-04,chờ duyệt
+EC-06,clip_086,0,"Thiên #2: vạch trắng đứt bên phải ghi position L1, đúng phải là R1",L1 | R1,A,,,chờ sửa ở v1
