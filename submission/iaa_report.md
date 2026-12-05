@@ -106,3 +106,29 @@ CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame li�
 
 ## Phân tích bất đồng
 
+### v0 → v1
+
+| Chỉ số | v0 | v1 |
+|---|---|---|
+| F1 drivable | 0,47 | 0,56 |
+| F1 lane | 0,85 | 0,85 |
+| F1 road_curb | 0,67 | 1,00 |
+| F1 traffic_sign | 0,53 | 0,97 |
+| F1 gộp (micro) | 0,62 | 0,78 |
+| traffic_sign.group | kappa 0,00 (50 cặp) | trùng 45/45 cặp, kappa không xác định vì chỉ còn một giá trị |
+
+**Giới hạn khi đọc số liệu:** v1 là bản sửa từ v0, không phải gán lại từ đầu. Các shape còn lại của Thiên giữ nguyên hình học; Khiêm chỉ sửa hình một phần track drivable #0 và #2. Mức tăng ở road_curb và traffic_sign chủ yếu do xóa track và sửa thuộc tính theo CR.
+
+### Ba ca còn bất đồng ở v1 (clip_086)
+
+1. **drivable direct, f0–f49 (R-DRV-01).** Khiêm dùng hai track direct (#1, #2) cho làn đang đi, Thiên dùng một track (#0). Track Khiêm #1 không khớp frame nào (0/50); #2 không khớp ở f5–f26 (22 frame), đoạn polygon bị khoét quanh xe máy phía trước. Loại A: Khiêm chưa áp dụng đủ CR-03. Xử lý ở team-gold: một polygon direct liên tục, phủ qua xe.
+2. **drivable alternative, f6–f9 và f29–f32 (R-DRV-01).** Polygon Khiêm #0 lấn sang làn đang đi (f7) hoặc bị khoét quanh xe máy (f30), không khớp Thiên #1. Loại A. Xử lý ở team-gold: phủ theo ranh giới làn.
+3. **lane R1, f35–f49.** Khiêm #6 và Thiên #2 lệch hơn 20 px (15 frame), là toàn bộ phần FP/FN của lane. Vạch khó thấy do mặt đường phản chiếu và nhiều xe. Phân loại tạm C, cần mở CVAT xác nhận. Xử lý ở team-gold: chỉ giữ đoạn vạch nhìn thấy.
+
+Ca nhỏ: biển tròn bắt đầu ở f2 (Khiêm #7) và f5 (Thiên #6), lệch 3 frame (R-TRK-04). Team-gold lấy frame đầu tiên thấy rõ biển và cạnh ngắn ≥ 12 px.
+
+### Đã thống nhất so với v0
+
+- road_curb: cả hai chỉ giữ lề phía cùng chiều (CR-04), F1 1,00. Độ lệch trung bình vẫn 10,3 px, chỉ 26% track-frame lệch ≤ 5 px.
+- traffic_sign: cả hai chọn prohibitory (CR-01) và bỏ bảng tên trường, biển xanh nhỏ (CR-02).
+- lane position: Thiên đã sửa vạch phải từ L1 thành R1 (EC-06).
