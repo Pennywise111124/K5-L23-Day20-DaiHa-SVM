@@ -1,6 +1,6 @@
 # Changelog guideline v0 → v1
 
-Người duyệt: Đỗ Thị Huyền (LC giao nhóm tự hoàn thiện).
+Người duyệt: Đỗ Thị Huyền.
 
 | Rule ID | Thay đổi (thêm / sửa / bỏ) | CR | Lý do (có số liệu) |
 |---|---|---|---|
